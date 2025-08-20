@@ -1,0 +1,34 @@
+<?php
+#delete data
+$conn = mysqli_connect("localhost", "root", "", "profspgp_deepakjyoti");
+
+if(isset($_POST['delete'])){
+    $id = $_POST['delete'];
+    $dQuery = "DELETE FROM category WHERE id = '$id'";
+    $d_result = mysqli_query($conn,$dQuery);
+    if($d_result){
+        // echo "deleted successfully";
+        header('location:prod_category.php');
+    }
+}
+
+#update data
+if(isset($_POST['edit'])){
+    if(!empty($_POST['category_name'])){
+        $c_name = $_POST['category_name'];
+      
+        $id = $_POST['edit'];
+        $sql = "UPDATE category SET category_name = '$c_name' WHERE id = '$id'";
+        $result = mysqli_query($conn,$sql);
+        if($result){
+            echo "data updated";
+        }
+    }
+
+}
+
+
+
+
+
+?>

@@ -1,0 +1,100 @@
+<?php
+session_start();
+
+$userprofile = $_SESSION['user_name'];
+
+if($userprofile == true){
+
+}
+else{
+ 
+  header('location:index.php');
+}
+
+?>
+
+<!doctype html>
+<html lang="en" class="minimal-theme">
+
+<head>
+  <?php include('include/files.php') ?>
+</head>
+
+<body>
+
+
+  <!--start wrapper-->
+  <div class="wrapper">
+    <!--start top header-->
+      <?php include('include/top_header.php') ?>
+       <!--end top header-->
+
+        <!--start sidebar -->
+         <?php include('include/sidebar_menu.php') ?>
+       <!--end sidebar -->
+
+       <!--start content-->
+        <main class="page-content">
+              
+        <div class="container-fluid">
+          <div class="authentication-card">
+            <div class="card shadow rounded-0 overflow-hidden">
+              <div class="row g-0">
+                
+                <div class="col-lg-12">
+                  <div class="card-body p-4 p-sm-5">
+                    <h5 class="card-title">Genrate New Password</h5>
+                    <p class="card-text mb-5">Please enter your new password!</p>
+                    <form class="form-body" method="post">
+                        <div class="row g-3">
+                        <div class="col-12">
+                            <label for="inputNewPassword" class="form-label">New Password</label>
+                            <div class="ms-auto position-relative">
+                              <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-lock-fill"></i></div>
+                              <input type="password" class="form-control radius-30 ps-5" id="newpass" name="new_pwd" placeholder="Enter New Password" autocomplete="off">
+                            </div>
+                          </div>
+                          <div class="col-12">
+                            <label for="inputConfirmPassword" class="form-label">Confirm Password</label>
+                            <div class="ms-auto position-relative">
+                              <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-lock-fill"></i></div>
+                              <input type="password" class="form-control radius-30 ps-5" id="confirmpass" name="con_pwd" placeholder="Confirm Password" autocomplete="off" onkeyup="checkPass()">
+                            </div>
+                          </div>
+                         
+                          <div class="col-12">
+                            <div class="d-grid gap-3">
+                              <button type="submit" class="btn btn-primary radius-30" name="update" value="update">Change Password</button>
+							 		<a href="index.php" class="btn btn-light radius-30"> Back to Login</a>
+                            </div>
+                          </div>
+                        </div>
+                    </form>
+                 </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </main>
+       <!--end page main-->
+
+       <!--start overlay-->
+        <div class="overlay nav-toggle-icon"></div>
+       <!--end overlay-->
+
+       <!--Start Back To Top Button-->
+		     <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+       <!--End Back To Top Button-->
+
+  </div>
+  <!--end wrapper-->
+
+
+  <!-- Bootstrap bundle JS -->
+  <?php include('include/footer_js.php') ?>
+
+</body>
+
+</html>
